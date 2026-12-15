@@ -59,6 +59,7 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                             >
                         </div>
 
+                        <?php $firstFeed = $site['live_feed'][0]; ?>
                         <div class="inbound-card" id="live-console" aria-live="polite">
                             <div class="inbound-card__beam" aria-hidden="true"></div>
                             <div class="inbound-card__scan" id="console-scan" aria-hidden="true"></div>
@@ -67,44 +68,85 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                                 <div class="inbound-card__head">
                                     <span class="live-badge">
                                         <span class="live-badge__dot" aria-hidden="true"></span>
-                                        <span id="console-badge"><?= e($site['live_feed'][0]['badge']) ?></span>
+                                        <span id="console-badge"><?= e($firstFeed['badge']) ?></span>
                                     </span>
                                     <div class="inbound-card__right-meta">
-                                        <span class="inbound-card__chan" id="console-channel"><?= e($site['live_feed'][0]['channel']) ?></span>
-                                        <span class="inbound-card__timer" id="console-timer"><?= e($site['live_feed'][0]['latency']) ?></span>
+                                        <span class="inbound-card__chan" id="console-channel"><?= e($firstFeed['channel']) ?></span>
+                                        <span class="inbound-card__timer is-done" id="console-timer"><?= e($firstFeed['latency']) ?></span>
                                     </div>
                                 </div>
 
-                                <p class="inbound-card__query" id="console-query"><?= e($site['live_feed'][0]['query']) ?></p>
+                                <div class="inbound-msg" id="console-msg">
+                                    <div class="inbound-msg__meta">
+                                        <span class="inbound-msg__sender" id="console-sender"><?= e($firstFeed['sender']) ?></span>
+                                        <span class="inbound-msg__dir">INBOUND</span>
+                                    </div>
+                                    <p class="inbound-card__query" id="console-query"><?= e($firstFeed['query']) ?></p>
+                                </div>
 
-                                <div class="inbound-card__steps" id="console-steps" aria-label="Automated resolution pipeline">
-                                    <?php foreach ($site['live_feed'][0]['steps'] as $sIdx => $stepText): ?>
-                                        <span class="pipe-chip is-done" data-pipe-step="<?= $sIdx ?>">
-                                            <span class="pipe-chip__dot" aria-hidden="true"></span>
-                                            <span><?= e($stepText) ?></span>
-                                        </span>
+                                <div class="pipe-rail" id="console-steps" aria-label="Automated resolution pipeline">
+                                    <?php foreach ($firstFeed['steps'] as $sIdx => $stepText): ?>
+                                        <div class="pipe-node is-done" data-pipe-step="<?= $sIdx ?>">
+                                            <div class="pipe-node__top">
+                                                <span class="pipe-node__orb" aria-hidden="true">
+                                                    <span class="pipe-node__spinner"></span>
+                                                    <svg class="pipe-node__check" viewBox="0 0 12 12" fill="none">
+                                                        <path d="M2.5 6.3L4.9 8.7L9.5 3.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                                                    </svg>
+                                                </span>
+                                                <?php if ($sIdx < count($firstFeed['steps']) - 1): ?>
+                                                    <span class="pipe-node__track" aria-hidden="true">
+                                                        <span class="pipe-node__fill"></span>
+                                                    </span>
+                                                <?php endif; ?>
+                                            </div>
+                                            <span class="pipe-node__label"><?= e($stepText) ?></span>
+                                        </div>
                                     <?php endforeach; ?>
                                 </div>
 
-                                <p class="inbound-card__line" id="console-line"><?= e($site['live_feed'][0]['line']) ?></p>
-
-                                <div class="inbound-card__foot">
-                                    <div class="inbound-card__dots" role="tablist" aria-label="Live inbound examples">
-                                        <?php foreach ($site['live_feed'] as $idx => $item): ?>
-                                            <button
-                                                type="button"
-                                                role="tab"
-                                                class="console-dot<?= $idx === 0 ? ' is-active' : '' ?>"
-                                                data-feed-index="<?= $idx ?>"
-                                                aria-selected="<?= $idx === 0 ? 'true' : 'false' ?>"
-                                                aria-label="Inspect ticket <?= e($item['id']) ?>"
-                                            >
-                                                <span class="console-dot__fill"></span>
-                                            </button>
+                                <div class="inbound-reply is-ready" id="console-reply">
+                                    <div class="inbound-reply__sheen" id="console-reply-sheen" aria-hidden="true"></div>
+                                    <div class="inbound-reply__head">
+                                        <span class="inbound-reply__label">
+                                            <span class="inbound-reply__dot" aria-hidden="true"></span>
+                                            <span id="console-reply-label"><?= e($firstFeed['reply_label']) ?></span>
+                                        </span>
+                                        <span class="inbound-reply__status is-sent" id="console-reply-status">SENT</span>
+                                    </div>
+                                    <p class="inbound-card__line">
+                                        <span id="console-line"><?= e($firstFeed['line']) ?></span><span class="stream-caret" id="console-caret" aria-hidden="true"></span>
+                                    </p>
+                                    <div class="inbound-attachments" id="console-artifacts">
+                                        <?php foreach ($firstFeed['artifacts'] as $artifact): ?>
+                                            <span class="attach-pill is-visible">
+                                                <span class="attach-pill__dot" aria-hidden="true"></span>
+                                                <span><?= e($artifact) ?></span>
+                                            </span>
                                         <?php endforeach; ?>
                                     </div>
+                                </div>
 
-                                    <canvas class="inbound-card__wave-canvas" id="console-wave-canvas" width="132" height="28" aria-hidden="true"></canvas>
+                                <div class="inbound-card__foot">
+                                    <div class="inbound-card__nav">
+                                        <div class="inbound-card__dots" role="tablist" aria-label="Live inbound examples">
+                                            <?php foreach ($site['live_feed'] as $idx => $item): ?>
+                                                <button
+                                                    type="button"
+                                                    role="tab"
+                                                    class="console-dot<?= $idx === 0 ? ' is-active' : '' ?>"
+                                                    data-feed-index="<?= $idx ?>"
+                                                    aria-selected="<?= $idx === 0 ? 'true' : 'false' ?>"
+                                                    aria-label="Inspect ticket <?= e($item['id']) ?>"
+                                                >
+                                                    <span class="console-dot__fill"></span>
+                                                </button>
+                                            <?php endforeach; ?>
+                                        </div>
+                                        <span class="inbound-card__count" id="console-count">01 / 0<?= count($site['live_feed']) ?></span>
+                                    </div>
+
+                                    <canvas class="inbound-card__wave-canvas" id="console-wave-canvas" width="124" height="24" aria-hidden="true"></canvas>
                                 </div>
                             </div>
                         </div>

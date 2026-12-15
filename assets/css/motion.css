@@ -62,13 +62,52 @@
     }
 }
 
-/* Console Optical Sweep */
+/* Console Optical Sweep & Pipeline Keyframes */
 @keyframes consoleScan {
     0% {
         transform: translateX(-120%);
     }
     100% {
         transform: translateX(340%);
+    }
+}
+
+@keyframes pipeSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes orbPop {
+    0% {
+        transform: scale(0.84);
+    }
+    60% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes replySheen {
+    0% {
+        transform: translateX(-140%);
+    }
+    100% {
+        transform: translateX(310%);
+    }
+}
+
+@keyframes caretBlink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0;
     }
 }
 
@@ -270,6 +309,11 @@
 
     .prism-plate,
     .inbound-card__beam,
+    .inbound-card__scan,
+    .inbound-reply__sheen,
+    .pipe-node__spinner,
+    .pipe-node.is-done .pipe-node__orb,
+    .stream-caret,
     .phase-card__beam,
     .capillary-bar__pulse,
     .capillary-node__ring,

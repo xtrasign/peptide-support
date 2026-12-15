@@ -25,6 +25,14 @@ function csrf_token(): string
     return (string)($_SESSION['csrf_token'] ?? '');
 }
 
+function asset_url(string $path): string
+{
+    $clean = '/' . ltrim($path, '/');
+    $full = dirname(__DIR__) . $clean;
+    $ver = is_file($full) ? (string)filemtime($full) : '1';
+    return $clean . '?v=' . $ver;
+}
+
 function send_security_headers(): void
 {
     if (headers_sent()) {

@@ -73,8 +73,8 @@ $year = date('Y');
     </div>
 </footer>
 
-<script src="/assets/js/canvas-engine.js" defer></script>
-<script src="/assets/js/triage-theater.js" defer></script>
-<script src="/assets/js/main.js" defer></script>
+<script src="<?= e(asset_url('/assets/js/canvas-engine.js')) ?>" defer></script>
+<script src="<?= e(asset_url('/assets/js/triage-theater.js')) ?>" defer></script>
+<script src="<?= e(asset_url('/assets/js/main.js')) ?>" defer></script>
 </body>
 </html>

@@ -41,9 +41,9 @@ $schema = [
     <link rel="preload" href="/assets/fonts/vend-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/assets/fonts/azeret-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-    <link rel="stylesheet" href="/assets/css/tokens.css">
-    <link rel="stylesheet" href="/assets/css/site.css">
-    <link rel="stylesheet" href="/assets/css/motion.css">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/tokens.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/site.css')) ?>">
+    <link rel="stylesheet" href="<?= e(asset_url('/assets/css/motion.css')) ?>">
 
     <script type="application/ld+json"><?= json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 </head>
