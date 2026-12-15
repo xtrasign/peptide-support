@@ -5,9 +5,6 @@ Options -Indexes
     RewriteRule ^storage/ - [F,L]
     RewriteRule ^config/ - [F,L]
     RewriteRule ^includes/ - [F,L]
-    RewriteRule ^\.impeccable/ - [F,L]
-    RewriteRule ^\.gemini/ - [F,L]
-    RewriteRule ^(PRODUCT|DESIGN)\.md$ - [F,L]
 
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d

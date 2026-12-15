@@ -1,8 +1,0 @@
-storage/submissions.jsonl
-.DS_Store
-.gemini/
-.impeccable/config.local.json
-.impeccable/build/
-.impeccable/mocks/
-.impeccable/questions/
-.impeccable/review/
