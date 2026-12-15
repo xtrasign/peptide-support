@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-15T00:35:00Z",
+  "title": "Design System: PeptideSupport",
+  "extensions": {
+    "colorMeta": {
+      "obsidian": {
+        "role": "neutral",
+        "displayName": "Pitch Obsidian",
+        "canonical": "#07060b",
+        "tonalRamp": ["#07060b", "#0b0a12", "#110f1a", "#171426", "#201c34", "#443d5c", "#8c86a3", "#f5f4f8"]
+      },
+      "violet-primary": {
+        "role": "primary",
+        "displayName": "Royal Violet",
+        "canonical": "#6232d8",
+        "tonalRamp": ["#1f1047", "#361a7a", "#4820a8", "#6232d8", "#7746ee", "#9870f7", "#b89cff", "#ebe2ff"]
+      },
+      "lavender-signal": {
+        "role": "secondary",
+        "displayName": "Lavender Signal",
+        "canonical": "#b89cff",
+        "tonalRamp": ["#241840", "#3e2b6b", "#5c429c", "#7c5ed1", "#9b7df2", "#b89cff", "#d3c2ff", "#f3eeff"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero and section display headlines." },
+      "body": { "displayName": "Body", "purpose": "Core interface copy and descriptions." },
+      "mono": { "displayName": "Mono Telemetry", "purpose": "KPIs, pricing, timestamps, and ticket IDs." }
+    },
+    "shadows": [
+      { "name": "cta-violet", "value": "0 10px 30px -6px rgba(98, 50, 216, 0.65)", "purpose": "Primary royal-violet pill CTA" },
+      { "name": "console-float", "value": "0 24px 56px rgba(0, 0, 0, 0.72)", "purpose": "Floating Hero live inbound console" }
+    ],
+    "motion": [
+      { "name": "ease-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Reveals, clip-masks, indicator glide, and modal rise" }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "960px" },
+      { "name": "lg", "value": "1080px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Violet Pill",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary conversion CTA for booking a desk audit.",
+      "html": "<button class=\"ds-btn-primary\">Book a desk audit</button>",
+      "css": ".ds-btn-primary { background: #6232d8; color: #fff; border: 1px solid rgba(184,156,255,0.36); border-radius: 999px; height: 48px; padding: 0 24px; font-weight: 600; box-shadow: 0 10px 30px -6px rgba(98,50,216,0.65); } .ds-btn-primary:hover { background: #7746ee; } .ds-btn-primary:focus-visible { outline: 2px solid #b89cff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Contrast Header Pill",
+      "kind": "button",
+      "refersTo": "button-contrast",
+      "description": "High-contrast solid white CTA in top header.",
+      "html": "<button class=\"ds-btn-white\">Book an audit call</button>",
+      "css": ".ds-btn-white { background: #ffffff; color: #09080f; border: 0; border-radius: 999px; height: 40px; padding: 0 20px; font-weight: 600; } .ds-btn-white:hover { background: #ede6ff; } .ds-btn-white:focus-visible { outline: 2px solid #b89cff; outline-offset: 3px; }"
+    },
+    {
+      "name": "Live Inbound Console",
+      "kind": "custom",
+      "refersTo": "card-surface",
+      "description": "Floating real-time peptide support ticket telemetry card over hero prism.",
+      "html": "<div class=\"ds-console\"><span class=\"ds-live\">LIVE INBOUND</span><p class=\"ds-line\">BPC-157 batch COA &amp; order #88412 · Resolved in 24s · Merchant Safe</p></div>",
+      "css": ".ds-console { background: rgba(16,14,26,0.94); border: 1px solid rgba(184,156,255,0.24); border-radius: 16px; padding: 18px 20px; color: #f4f2fa; box-shadow: 0 24px 56px rgba(0,0,0,0.72); } .ds-live { font-size: 11px; color: #34d399; } .ds-line { margin: 10px 0 0; font-family: monospace; font-size: 13px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Obsidian Violet Precision",
+    "overview": "Nocturnal bio-instrumentation inspired by and elevated above obsidianadsteam.co. Pitch obsidian canvases anchor electric royal-violet actions and luminous lavender telemetry, paired with seamless 3D smoked-obsidian plates and live 60fps orbital optics.",
+    "keyCharacteristics": [
+      "Deep obsidian ground with subtle tonal elevation and hairline dividers",
+      "Self-hosted Vend Sans display paired with tabular Azeret Mono telemetry",
+      "Seamless 3D smoked-glass plates blended into pitch black without visible edges"
+    ],
+    "rules": [],
+    "dos": [
+      "Do blend 3D dark-ground plates with mix-blend-mode: lighten and radial fade masks so zero box seam appears on #07060b.",
+      "Do keep Azeret Mono strictly for data, timestamps, batch IDs, KPIs, and pricing."
+    ],
+    "donts": [
+      "Don't place eyebrow kickers above section headlines or one-sided accent bars on rounded containers.",
+      "Don't replace Vend Sans or Azeret Mono with Inter, Roboto, or system stacks."
+    ]
+  }
+}
