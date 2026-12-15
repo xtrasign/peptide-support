@@ -1,0 +1,159 @@
+.clip-line {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+}
+
+.clip-line__inner {
+    display: inline-block;
+    transform: translate3d(0, 108%, 0);
+    transition: transform 0.9s var(--ease-expo);
+    transition-delay: var(--delay, 0s);
+    will-change: transform;
+}
+
+.is-visible .clip-line__inner,
+.hero .clip-line__inner.is-ready {
+    transform: translate3d(0, 0, 0);
+}
+
+.reveal-up {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+    transition: opacity 0.72s var(--ease-expo), transform 0.82s var(--ease-expo);
+    transition-delay: var(--delay, 0s);
+    will-change: transform, opacity;
+}
+
+.reveal-up.is-visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+}
+
+/* 3D Prism Buoyancy */
+.prism-plate {
+    animation: prismFloat 7.5s ease-in-out infinite;
+    will-change: transform;
+}
+
+@keyframes prismFloat {
+    0%, 100% {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+    50% {
+        transform: translate3d(0, -10px, 0) scale(1.015);
+    }
+}
+
+.live-badge__dot {
+    animation: livePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+    0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5);
+    }
+    50% {
+        opacity: 0.7;
+        box-shadow: 0 0 0 5px rgba(52, 211, 153, 0);
+    }
+}
+
+.wave-fg {
+    stroke-dasharray: 140;
+    stroke-dashoffset: 0;
+}
+
+.wave-fg.is-pulsing {
+    animation: waveSweep 0.95s var(--ease-expo);
+}
+
+@keyframes waveSweep {
+    0% {
+        stroke-dashoffset: 140;
+    }
+    100% {
+        stroke-dashoffset: 0;
+    }
+}
+
+/* Opposing Dual-Row Ticket Marquee */
+.marquee-row--left .marquee-track {
+    animation: marqueeLeft 46s linear infinite;
+}
+
+.marquee-row--right .marquee-track {
+    animation: marqueeRight 50s linear infinite;
+}
+
+.marquee-row:hover .marquee-track,
+.marquee-row:focus-within .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes marqueeLeft {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+@keyframes marqueeRight {
+    0% {
+        transform: translate3d(-50%, 0, 0);
+    }
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes stepFadeIn {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 12px, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+.ticket-modal[open] .ticket-modal__sheet {
+    animation: modalRise 0.36s var(--ease-expo) both;
+}
+
+@keyframes modalRise {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0) scale(0.985);
+    }
+    100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .clip-line__inner,
+    .reveal-up {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .prism-plate,
+    .live-badge__dot,
+    .wave-fg.is-pulsing,
+    .marquee-row--left .marquee-track,
+    .marquee-row--right .marquee-track {
+        animation: none !important;
+    }
+}

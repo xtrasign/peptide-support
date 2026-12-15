@@ -1,0 +1,82 @@
+@font-face {
+    font-family: "Vend Sans";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/assets/fonts/vend-sans-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Vend Sans";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/assets/fonts/vend-sans-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+    font-family: "Azeret Mono";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/assets/fonts/azeret-mono-latin-ext.woff2") format("woff2");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+    font-family: "Azeret Mono";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("/assets/fonts/azeret-mono-latin.woff2") format("woff2");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+:root {
+    --bg: #07060b;
+    --bg-recessed: #0b0a12;
+    --surface: #110f1a;
+    --surface-2: #171426;
+    --surface-3: #201c34;
+
+    --ink: #ffffff;
+    --ink-2: #a9a3bd;
+    --ink-3: #8c86a3;
+    --ink-dim: #736d8a;
+
+    --violet: #6232d8;
+    --violet-hi: #7746ee;
+    --violet-deep: #4820a8;
+    --lavender: #b89cff;
+    --lavender-hi: #d3c2ff;
+    --violet-wash: rgba(98, 50, 216, 0.15);
+    --violet-wash-hi: rgba(98, 50, 216, 0.26);
+
+    --emerald: #34d399;
+    --emerald-wash: rgba(52, 211, 153, 0.13);
+
+    --crimson: #f87171;
+    --crimson-wash: rgba(248, 113, 113, 0.13);
+
+    --line: rgba(255, 255, 255, 0.09);
+    --line-strong: rgba(255, 255, 255, 0.18);
+    --line-subtle: rgba(255, 255, 255, 0.055);
+    --line-violet: rgba(184, 156, 255, 0.34);
+
+    --font-sans: "Vend Sans", "Helvetica Neue", Arial, sans-serif;
+    --font-mono: "Azeret Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-quart: cubic-bezier(0.25, 1, 0.5, 1);
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+
+    --container: 1320px;
+    --gutter: clamp(18px, 4.5vw, 56px);
+    --header-h: 78px;
+}
