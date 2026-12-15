@@ -556,9 +556,9 @@ ol {
 
 .inbound-card__inner {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     border-radius: var(--radius-md);
-    background: rgba(13, 11, 22, 0.96);
+    background: #0d0b16;
     padding: 18px 20px 16px;
     overflow: hidden;
 }
@@ -1417,7 +1417,7 @@ ol {
         box-shadow 0.55s var(--ease-expo);
 }
 
-.phase-card__beam {
+.phase-card > .phase-card__beam {
     position: absolute;
     inset: -1px;
     border-radius: inherit;
@@ -1436,29 +1436,29 @@ ol {
     z-index: 0;
 }
 
-.phase-card.is-active .phase-card__beam {
+.phase-card.is-active > .phase-card__beam {
     opacity: 1;
     animation: beamRotate 4.8s linear infinite;
 }
 
-.phase-card__inner {
+.phase-card > .phase-card__inner {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     height: 100%;
     padding: 25px;
     border-radius: var(--radius-md);
     background: var(--surface);
     display: flex;
     flex-direction: column;
-    transition: background-color 0.45s var(--ease-expo);
+    transition: background 0.45s var(--ease-expo);
 }
 
 .phase-card.is-active {
     box-shadow: 0 24px 52px -12px rgba(0, 0, 0, 0.72), 0 0 40px -14px rgba(119, 70, 238, 0.45);
 }
 
-.phase-card.is-active .phase-card__inner {
-    background: linear-gradient(180deg, rgba(98, 50, 216, 0.14) 0%, var(--surface-2) 65%);
+.phase-card.is-active > .phase-card__inner {
+    background: linear-gradient(180deg, #1b1533 0%, #141122 65%);
 }
 
 .phase-card__meta {
