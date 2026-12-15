@@ -38,6 +38,8 @@ if ($sessionToken === '' || !hash_equals($sessionToken, $submittedToken)) {
 }
 
 $allowedVolumes = [
+    'under_100' => ['label' => 'Up to 100 / mo', 'deflection' => '65%', 'hours' => '14 hrs', 'sms_sla' => '< 60s'],
+    '100_300' => ['label' => '100–300 / mo', 'deflection' => '68%', 'hours' => '35 hrs', 'sms_sla' => '< 55s'],
     'under_300' => ['label' => 'Up to 300 / mo', 'deflection' => '68%', 'hours' => '35 hrs', 'sms_sla' => '< 55s'],
     '300_1200' => ['label' => '300–1,200 / mo', 'deflection' => '71%', 'hours' => '95 hrs', 'sms_sla' => '< 48s'],
     '1200_4000' => ['label' => '1,200–4,000 / mo', 'deflection' => '73%', 'hours' => '240 hrs', 'sms_sla' => '< 45s'],

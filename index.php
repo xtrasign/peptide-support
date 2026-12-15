@@ -526,44 +526,81 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                     <span class="clip-line"><span class="clip-line__inner is-dim">every stage.</span></span>
                 </h2>
                 <p class="section-sub reveal-up">
-                    Flat monthly retainers starting for smaller peptide brands at $690/mo and scaling seamlessly to high-volume stores and multi-brand clinic networks. Month-to-month after Day 30.
+                    Flat monthly retainers starting for smaller peptide brands at $330/mo and scaling seamlessly to high-volume stores and multi-brand clinic networks. Month-to-month after Day 30.
                 </p>
             </div>
 
             <div class="pricing-grid pricing-grid--four">
                 <?php foreach ($site['pricing'] as $idx => $tier): ?>
-                    <article class="price-card spotlight-card<?= $tier['featured'] ? ' is-featured' : '' ?> reveal-up" style="--delay: <?= number_format($idx * 0.07, 2) ?>s">
-                        <div class="price-card__head">
-                            <h3 class="price-card__name"><?= e($tier['name']) ?></h3>
-                            <?php if (!empty($tier['badge'])): ?>
-                                <span class="price-card__badge"><?= e($tier['badge']) ?></span>
-                            <?php endif; ?>
-                        </div>
+                    <?php $isWide = !empty($tier['wide']); ?>
+                    <article class="price-card spotlight-card<?= $tier['featured'] ? ' is-featured' : '' ?><?= $isWide ? ' price-card--wide' : '' ?> reveal-up" style="--delay: <?= number_format($idx * 0.06, 2) ?>s">
+                        <?php if ($isWide): ?>
+                            <div class="price-card__wide-main">
+                                <div class="price-card__head">
+                                    <h3 class="price-card__name"><?= e($tier['name']) ?></h3>
+                                    <?php if (!empty($tier['badge'])): ?>
+                                        <span class="price-card__badge"><?= e($tier['badge']) ?></span>
+                                    <?php endif; ?>
+                                </div>
 
-                        <div class="price-card__figure">
-                            <span class="price-card__amount"><?= e($tier['price']) ?></span>
-                            <span class="price-card__cadence"><?= e($tier['cadence']) ?></span>
-                        </div>
-                        <p class="price-card__vol"><?= e($tier['volume_label']) ?></p>
-                        <p class="price-card__summary"><?= e($tier['summary']) ?></p>
+                                <div class="price-card__figure">
+                                    <span class="price-card__amount"><?= e($tier['price']) ?></span>
+                                    <span class="price-card__cadence"><?= e($tier['cadence']) ?></span>
+                                </div>
+                                <p class="price-card__vol"><?= e($tier['volume_label']) ?></p>
+                                <p class="price-card__summary"><?= e($tier['summary']) ?></p>
 
-                        <ul class="price-card__list">
-                            <?php foreach ($tier['features'] as $feat): ?>
-                                <li>
-                                    <span class="price-check" aria-hidden="true"><?= ps_check_icon('ico-check') ?></span>
-                                    <span><?= e($feat) ?></span>
-                                </li>
-                            <?php endforeach; ?>
-                        </ul>
+                                <a
+                                    href="#audit"
+                                    class="btn btn--ghost btn--pill btn--lg magnetic price-card__wide-cta"
+                                    data-select-volume="<?= e($tier['volume_key']) ?>"
+                                >
+                                    <span class="btn__label"><?= e($tier['cta']) ?></span>
+                                    <?= ps_arrow_icon('btn__arrow') ?>
+                                </a>
+                            </div>
 
-                        <a
-                            href="#audit"
-                            class="btn <?= $tier['featured'] ? 'btn--violet' : 'btn--ghost' ?> btn--pill btn--full magnetic"
-                            data-select-volume="<?= e($tier['volume_key']) ?>"
-                        >
-                            <span class="btn__label"><?= e($tier['cta']) ?></span>
-                            <?= ps_arrow_icon('btn__arrow') ?>
-                        </a>
+                            <ul class="price-card__list price-card__list--two-col">
+                                <?php foreach ($tier['features'] as $feat): ?>
+                                    <li>
+                                        <span class="price-check" aria-hidden="true"><?= ps_check_icon('ico-check') ?></span>
+                                        <span><?= e($feat) ?></span>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+                        <?php else: ?>
+                            <div class="price-card__head">
+                                <h3 class="price-card__name"><?= e($tier['name']) ?></h3>
+                                <?php if (!empty($tier['badge'])): ?>
+                                    <span class="price-card__badge"><?= e($tier['badge']) ?></span>
+                                <?php endif; ?>
+                            </div>
+
+                            <div class="price-card__figure">
+                                <span class="price-card__amount"><?= e($tier['price']) ?></span>
+                                <span class="price-card__cadence"><?= e($tier['cadence']) ?></span>
+                            </div>
+                            <p class="price-card__vol"><?= e($tier['volume_label']) ?></p>
+                            <p class="price-card__summary"><?= e($tier['summary']) ?></p>
+
+                            <ul class="price-card__list">
+                                <?php foreach ($tier['features'] as $feat): ?>
+                                    <li>
+                                        <span class="price-check" aria-hidden="true"><?= ps_check_icon('ico-check') ?></span>
+                                        <span><?= e($feat) ?></span>
+                                    </li>
+                                <?php endforeach; ?>
+                            </ul>
+
+                            <a
+                                href="#audit"
+                                class="btn <?= $tier['featured'] ? 'btn--violet' : 'btn--ghost' ?> btn--pill btn--full magnetic"
+                                data-select-volume="<?= e($tier['volume_key']) ?>"
+                            >
+                                <span class="btn__label"><?= e($tier['cta']) ?></span>
+                                <?= ps_arrow_icon('btn__arrow') ?>
+                            </a>
+                        <?php endif; ?>
                     </article>
                 <?php endforeach; ?>
             </div>
@@ -669,8 +706,12 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                             <p class="form-step__hint">Pick the volume tier closest to your current monthly queue.</p>
                             <div class="choice-grid">
                                 <label class="choice-chip">
-                                    <input type="radio" name="volume" value="under_300" data-deflection="68%" data-hours="35 hrs" data-sla="< 55s" data-tier="UP TO 300 / MO">
-                                    <span><strong>Up to 300</strong><small>Starter Desk &middot; $690/mo</small></span>
+                                    <input type="radio" name="volume" value="under_100" data-deflection="65%" data-hours="14 hrs" data-sla="< 60s" data-tier="UP TO 100 / MO">
+                                    <span><strong>Up to 100</strong><small>Basic Desk &middot; $330/mo</small></span>
+                                </label>
+                                <label class="choice-chip">
+                                    <input type="radio" name="volume" value="100_300" data-deflection="68%" data-hours="35 hrs" data-sla="< 55s" data-tier="100–300 / MO">
+                                    <span><strong>100 – 300</strong><small>Starter Desk &middot; $690/mo</small></span>
                                 </label>
                                 <label class="choice-chip">
                                     <input type="radio" name="volume" value="300_1200" checked data-deflection="71%" data-hours="95 hrs" data-sla="< 48s" data-tier="300–1,200 / MO">
@@ -680,7 +721,7 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                                     <input type="radio" name="volume" value="1200_4000" data-deflection="73%" data-hours="240 hrs" data-sla="< 45s" data-tier="1,200–4,000 / MO">
                                     <span><strong>1,200 – 4,000</strong><small>Scale Desk &middot; $2,900/mo</small></span>
                                 </label>
-                                <label class="choice-chip">
+                                <label class="choice-chip choice-chip--full">
                                     <input type="radio" name="volume" value="4000_plus" data-deflection="75%" data-hours="520+ hrs" data-sla="< 40s" data-tier="4,000+ / MO">
                                     <span><strong>4,000+</strong><small>Enterprise Pod &middot; $5,500+/mo</small></span>
                                 </label>
