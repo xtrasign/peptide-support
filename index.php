@@ -6,7 +6,7 @@ $site = require __DIR__ . '/config/site.php';
 require __DIR__ . '/includes/svg.php';
 
 $isHome = true;
-$pageTitle = 'PeptideSupport — Support Built for Peptide Brands';
+$pageTitle = 'PeptideSupport — Automated Email & SMS Support for Peptide Brands';
 $pageDescription = $site['brand']['description'];
 $canonicalPath = '/';
 
@@ -29,7 +29,7 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                     </h1>
 
                     <p class="hero__lede reveal-up" style="--delay: 0.24s">
-                        We run and automate your email, SMS, and text support desk for research vendors and peptide clinics &mdash; under 60s replies, zero compliance slips.
+                        We automate and manage your email and SMS customer support &mdash; instant order lookups, live track-and-trace links, automated COA PDFs, and compliant answers in under 60 seconds.
                     </p>
 
                     <div class="hero__action-row reveal-up" style="--delay: 0.34s">
@@ -60,34 +60,52 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                         </div>
 
                         <div class="inbound-card" id="live-console" aria-live="polite">
-                            <div class="inbound-card__head">
-                                <span class="live-badge">
-                                    <span class="live-badge__dot" aria-hidden="true"></span>
-                                    <span id="console-badge"><?= e($site['live_feed'][0]['badge']) ?></span>
-                                </span>
-                                <span class="inbound-card__chan" id="console-channel"><?= e($site['live_feed'][0]['channel']) ?></span>
-                            </div>
+                            <div class="inbound-card__beam" aria-hidden="true"></div>
+                            <div class="inbound-card__scan" id="console-scan" aria-hidden="true"></div>
 
-                            <p class="inbound-card__line" id="console-line"><?= e($site['live_feed'][0]['line']) ?></p>
+                            <div class="inbound-card__inner">
+                                <div class="inbound-card__head">
+                                    <span class="live-badge">
+                                        <span class="live-badge__dot" aria-hidden="true"></span>
+                                        <span id="console-badge"><?= e($site['live_feed'][0]['badge']) ?></span>
+                                    </span>
+                                    <div class="inbound-card__right-meta">
+                                        <span class="inbound-card__chan" id="console-channel"><?= e($site['live_feed'][0]['channel']) ?></span>
+                                        <span class="inbound-card__timer" id="console-timer"><?= e($site['live_feed'][0]['latency']) ?></span>
+                                    </div>
+                                </div>
 
-                            <div class="inbound-card__foot">
-                                <div class="inbound-card__dots" role="tablist" aria-label="Live inbound examples">
-                                    <?php foreach ($site['live_feed'] as $idx => $item): ?>
-                                        <button
-                                            type="button"
-                                            role="tab"
-                                            class="console-dot<?= $idx === 0 ? ' is-active' : '' ?>"
-                                            data-feed-index="<?= $idx ?>"
-                                            aria-selected="<?= $idx === 0 ? 'true' : 'false' ?>"
-                                            aria-label="Inspect ticket <?= e($item['id']) ?>"
-                                        ></button>
+                                <p class="inbound-card__query" id="console-query"><?= e($site['live_feed'][0]['query']) ?></p>
+
+                                <div class="inbound-card__steps" id="console-steps" aria-label="Automated resolution pipeline">
+                                    <?php foreach ($site['live_feed'][0]['steps'] as $sIdx => $stepText): ?>
+                                        <span class="pipe-chip is-done" data-pipe-step="<?= $sIdx ?>">
+                                            <span class="pipe-chip__dot" aria-hidden="true"></span>
+                                            <span><?= e($stepText) ?></span>
+                                        </span>
                                     <?php endforeach; ?>
                                 </div>
 
-                                <svg class="inbound-card__wave" id="console-wave" viewBox="0 0 112 22" fill="none" aria-hidden="true">
-                                    <path class="wave-bg" d="M2 15C14 15 18 11 28 13C38 15 44 6 54 11C64 16 74 4 86 9C96 13 102 10 110 12" stroke="rgba(184,156,255,0.22)" stroke-width="1.2"/>
-                                    <path class="wave-fg" id="console-wave-path" d="M2 15C14 15 18 11 28 13C38 15 44 6 54 11C64 16 74 4 86 9C96 13 102 10 110 12" stroke="#B89CFF" stroke-width="1.45" stroke-linecap="round"/>
-                                </svg>
+                                <p class="inbound-card__line" id="console-line"><?= e($site['live_feed'][0]['line']) ?></p>
+
+                                <div class="inbound-card__foot">
+                                    <div class="inbound-card__dots" role="tablist" aria-label="Live inbound examples">
+                                        <?php foreach ($site['live_feed'] as $idx => $item): ?>
+                                            <button
+                                                type="button"
+                                                role="tab"
+                                                class="console-dot<?= $idx === 0 ? ' is-active' : '' ?>"
+                                                data-feed-index="<?= $idx ?>"
+                                                aria-selected="<?= $idx === 0 ? 'true' : 'false' ?>"
+                                                aria-label="Inspect ticket <?= e($item['id']) ?>"
+                                            >
+                                                <span class="console-dot__fill"></span>
+                                            </button>
+                                        <?php endforeach; ?>
+                                    </div>
+
+                                    <canvas class="inbound-card__wave-canvas" id="console-wave-canvas" width="132" height="28" aria-hidden="true"></canvas>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -122,7 +140,7 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                     <span class="clip-line"><span class="clip-line__inner is-dim">Sub-minute turnaround.</span></span>
                 </h2>
                 <p class="section-sub reveal-up">
-                    Every resolution below reflects a daily pattern across our research peptide vendor and telehealth clinic desks. Select any card to read the inbound message, automated actions, and exact reply sent.
+                    Every card below reflects real daily Email and SMS requests we automate and resolve: order lookups, live track-and-trace links, COA PDFs, and compliant customer answers. Click any ticket to inspect the full thread.
                 </p>
             </div>
         </div>
@@ -191,7 +209,7 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                         <span class="clip-line"><span class="clip-line__inner is-dim">every desk enforces.</span></span>
                     </h2>
                     <p class="section-sub reveal-up">
-                        Built for high-velocity peptide operations where one missed billing inquiry creates a dispute and one careless message puts a merchant account at risk.
+                        Built for peptide operations where slow tracking answers create disputes and one careless reply puts a merchant account at risk.
                     </p>
                 </div>
 
@@ -252,7 +270,7 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                 </div>
 
                 <div class="compare-wrap__foot">
-                    <p>No annual lock-ins. Every macro, Twilio flow, and compliance playbook stays inside your workspace.</p>
+                    <p>No annual lock-ins. Every email macro, SMS flow, and order-lookup integration stays inside your workspace.</p>
                     <a href="#audit" class="btn btn--white btn--pill btn--sm magnetic">
                         <span class="btn__label">Book an audit call</span>
                         <?= ps_arrow_icon('btn__arrow') ?>
@@ -274,7 +292,7 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                         <span class="clip-line"><span class="clip-line__inner is-dim">peptide brand.</span></span>
                     </h2>
                     <p class="section-sub reveal-up">
-                        In standard ecommerce, a clumsy reply loses one order. In peptides, one reckless dosing text or ignored billing inquiry freezes merchant payouts. Toggle each transcript to compare.
+                        In standard ecommerce, a slow reply loses one order. In peptides, one reckless dosing text or unanswered tracking email triggers chargebacks and merchant reviews. Toggle each example to compare.
                     </p>
                     <div class="shield-plate-wrap reveal-up">
                         <img
@@ -326,16 +344,20 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                             <span class="clip-line"><span class="clip-line__inner">The first <span class="is-dim">14 days</span></span></span>
                         </h2>
                         <div class="handover-readout">
+                            <span class="handover-readout__label" id="onboarding-phase-name">Audit &amp; Guardrail Lock</span>
                             <span class="handover-readout__pct" id="onboarding-pct">01 / 04</span>
                         </div>
                     </div>
 
                     <div class="capillary-bar" aria-hidden="true">
-                        <span class="capillary-bar__fill" id="onboarding-bar-fill"></span>
+                        <span class="capillary-bar__fill" id="onboarding-bar-fill">
+                            <span class="capillary-bar__pulse"></span>
+                        </span>
                         <div class="capillary-bar__nodes">
                             <?php foreach ($site['onboarding'] as $idx => $phase): ?>
-                                <button type="button" class="capillary-node<?= $idx === 0 ? ' is-active' : '' ?>" data-phase-jump="<?= $idx ?>" aria-label="Phase <?= $idx + 1 ?>">
-                                    <span></span>
+                                <button type="button" class="capillary-node<?= $idx === 0 ? ' is-active' : '' ?>" data-phase-jump="<?= $idx ?>" aria-label="Jump to phase <?= $idx + 1 ?>: <?= e($phase['title']) ?>">
+                                    <span class="capillary-node__ring"></span>
+                                    <span class="capillary-node__core"></span>
                                 </button>
                             <?php endforeach; ?>
                         </div>
@@ -343,18 +365,29 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
 
                     <div class="phase-grid" id="onboarding-phases">
                         <?php foreach ($site['onboarding'] as $idx => $phase): ?>
-                            <article class="phase-card<?= $idx === 0 ? ' is-active' : '' ?>" data-phase-index="<?= $idx ?>">
-                                <div class="phase-card__meta">
-                                    <span class="phase-card__day"><?= e($phase['phase']) ?></span>
-                                    <span class="phase-card__num">/<?= e($phase['step']) ?></span>
+                            <article
+                                class="phase-card spotlight-card<?= $idx === 0 ? ' is-active' : '' ?>"
+                                data-phase-index="<?= $idx ?>"
+                                data-phase-title="<?= e($phase['title']) ?>"
+                                tabindex="0"
+                            >
+                                <div class="phase-card__beam" aria-hidden="true"></div>
+                                <div class="phase-card__inner">
+                                    <div class="phase-card__meta">
+                                        <span class="phase-card__day"><?= e($phase['phase']) ?></span>
+                                        <span class="phase-card__num">/<?= e($phase['step']) ?></span>
+                                    </div>
+                                    <h3 class="phase-card__title"><?= e($phase['title']) ?></h3>
+                                    <p class="phase-card__summary"><?= e($phase['summary']) ?></p>
+                                    <div class="phase-card__meter" aria-hidden="true">
+                                        <span class="phase-card__meter-fill"></span>
+                                    </div>
+                                    <ul class="phase-card__list">
+                                        <?php foreach ($phase['deliverables'] as $dIdx => $del): ?>
+                                            <li style="--item-i: <?= $dIdx ?>"><?= e($del) ?></li>
+                                        <?php endforeach; ?>
+                                    </ul>
                                 </div>
-                                <h3 class="phase-card__title"><?= e($phase['title']) ?></h3>
-                                <p class="phase-card__summary"><?= e($phase['summary']) ?></p>
-                                <ul class="phase-card__list">
-                                    <?php foreach ($phase['deliverables'] as $del): ?>
-                                        <li><?= e($del) ?></li>
-                                    <?php endforeach; ?>
-                                </ul>
                             </article>
                         <?php endforeach; ?>
                     </div>
@@ -366,11 +399,11 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
             <div class="weekly-wrap reveal-up">
                 <div class="weekly-wrap__left">
                     <h3 class="weekly-wrap__title">The Friday update</h3>
-                    <p>Every Friday at 16:00 EST you get four hard numbers in Slack or your inbox. No fluff decks &mdash; just deflection, SLA speed, disputes stopped, and fulfillment bugs buyers surfaced.</p>
+                    <p>Every Friday at 16:00 EST you get four hard numbers in Slack or email &mdash; automation rate, response speed, compliance guardrails triggered, and carrier or packaging issues buyers surfaced.</p>
                 </div>
                 <div class="weekly-wrap__grid">
                     <?php foreach ($site['weekly_report'] as $item): ?>
-                        <div class="weekly-cell">
+                        <div class="weekly-cell spotlight-card">
                             <span class="weekly-cell__tag"><?= e($item['label']) ?></span>
                             <h4><?= e($item['title']) ?></h4>
                             <p><?= e($item['detail']) ?></p>
@@ -389,15 +422,46 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                     <span class="clip-line"><span class="clip-line__inner is-dim">the desk.</span></span>
                 </h2>
                 <p class="section-sub reveal-up">
-                    Engineered automation paired with trained peptide specialists operating across every text-based channel as one cohesive queue.
+                    Automated Email and Two-Way SMS workflows wired straight into your store, carrier tracking, and COA PDF library &mdash; backed by trained peptide specialists.
                 </p>
             </div>
 
-            <div class="stack-panel dot-glow-top reveal-up">
-                <div class="stack-grid">
-                    <?php foreach ($site['channels'] as $col): ?>
-                        <article class="stack-col spotlight-card">
-                            <span class="stack-col__idx"><?= e($col['index']) ?></span>
+            <div class="stack-panel dot-glow-top reveal-up" id="stack-panel">
+                <span class="stack-panel__beam" id="stack-beam" aria-hidden="true"></span>
+                <div class="stack-grid" id="stack-grid">
+                    <?php foreach ($site['channels'] as $cIdx => $col): ?>
+                        <article class="stack-col spotlight-card<?= $cIdx === 0 ? ' is-featured-col' : '' ?>" data-stack-col="<?= $cIdx ?>" tabindex="0">
+                            <div class="stack-col__head">
+                                <span class="stack-col__idx"><?= e($col['index']) ?></span>
+                                <div class="stack-viz stack-viz--<?= e($col['anim']) ?>" aria-hidden="true">
+                                    <?php if ($col['anim'] === 'email'): ?>
+                                        <span class="viz-bar viz-bar--1"></span>
+                                        <span class="viz-bar viz-bar--2"></span>
+                                        <span class="viz-bar viz-bar--3"></span>
+                                    <?php elseif ($col['anim'] === 'sms'): ?>
+                                        <span class="viz-bubble viz-bubble--in"></span>
+                                        <span class="viz-bubble viz-bubble--out"></span>
+                                        <span class="viz-ripple"></span>
+                                    <?php elseif ($col['anim'] === 'tracking'): ?>
+                                        <span class="viz-route"></span>
+                                        <span class="viz-node viz-node--a"></span>
+                                        <span class="viz-node viz-node--b"></span>
+                                        <span class="viz-node viz-node--c"></span>
+                                        <span class="viz-packet"></span>
+                                    <?php elseif ($col['anim'] === 'coa'): ?>
+                                        <span class="viz-doc">
+                                            <span class="viz-doc__laser"></span>
+                                            <span class="viz-doc__check"></span>
+                                        </span>
+                                    <?php else: ?>
+                                        <span class="viz-gate">
+                                            <span class="viz-gate__beam"></span>
+                                            <span class="viz-gate__core"></span>
+                                        </span>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
+
                             <h3 class="stack-col__title"><?= e($col['title']) ?></h3>
                             <p class="stack-col__summary"><?= e($col['summary']) ?></p>
                             <ul class="stack-col__specs">
@@ -416,17 +480,17 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
         <div class="container">
             <div class="section-head section-head--split">
                 <h2 class="section-title reveal-mask">
-                    <span class="clip-line"><span class="clip-line__inner">Straight monthly</span></span>
-                    <span class="clip-line"><span class="clip-line__inner is-dim">pricing.</span></span>
+                    <span class="clip-line"><span class="clip-line__inner">Packages built for</span></span>
+                    <span class="clip-line"><span class="clip-line__inner is-dim">every stage.</span></span>
                 </h2>
                 <p class="section-sub reveal-up">
-                    Flat monthly retainers covering full automation engineering, compliance filtering, and 7-day managed support. Month-to-month after Day 30.
+                    Flat monthly retainers starting for smaller peptide brands at $690/mo and scaling seamlessly to high-volume stores and multi-brand clinic networks. Month-to-month after Day 30.
                 </p>
             </div>
 
-            <div class="pricing-grid">
+            <div class="pricing-grid pricing-grid--four">
                 <?php foreach ($site['pricing'] as $idx => $tier): ?>
-                    <article class="price-card spotlight-card<?= $tier['featured'] ? ' is-featured' : '' ?> reveal-up" style="--delay: <?= number_format($idx * 0.08, 2) ?>s">
+                    <article class="price-card spotlight-card<?= $tier['featured'] ? ' is-featured' : '' ?> reveal-up" style="--delay: <?= number_format($idx * 0.07, 2) ?>s">
                         <div class="price-card__head">
                             <h3 class="price-card__name"><?= e($tier['name']) ?></h3>
                             <?php if (!empty($tier['badge'])): ?>
@@ -507,23 +571,23 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                             Book a <span class="is-dim">desk audit</span>
                         </h2>
                         <p class="audit-summary__lead">
-                            Complete the 5-step intake and our senior operations lead will send back your automation ceiling, exact pricing fit, and 14-day takeover plan within 4 business hours.
+                            Complete the 5-step profile and our operations lead will send back your Email &amp; SMS automation ceiling, exact package fit, and 14-day setup plan within 4 business hours.
                         </p>
                     </div>
 
                     <div class="estimator-box" id="live-estimator" aria-live="polite">
                         <div class="estimator-box__head">
                             <span class="est-label">Live desk projection</span>
-                            <span class="est-tier" id="est-tier">1,000–3,000 / MO</span>
+                            <span class="est-tier" id="est-tier">300–1,200 / MO</span>
                         </div>
                         <dl class="estimator-box__grid">
                             <div>
                                 <dt>Auto-deflected</dt>
-                                <dd id="est-deflection">68%</dd>
+                                <dd id="est-deflection">71%</dd>
                             </div>
                             <div>
                                 <dt>Hours saved / mo</dt>
-                                <dd id="est-hours">145 hrs</dd>
+                                <dd id="est-hours">95 hrs</dd>
                             </div>
                             <div>
                                 <dt>Target SMS SLA</dt>
@@ -559,100 +623,100 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                         <input type="text" name="company_fax" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
 
                         <div class="form-step is-active" data-step="1" data-step-label="TICKET VOLUME">
-                            <h3 class="form-step__q">How many support inquiries hit your brand each month?</h3>
-                            <p class="form-step__hint">Include email, SMS replies, web chat, and order or patient DMs combined.</p>
+                            <h3 class="form-step__q">How many support emails and texts hit your brand each month?</h3>
+                            <p class="form-step__hint">Pick the volume tier closest to your current monthly queue.</p>
                             <div class="choice-grid">
                                 <label class="choice-chip">
-                                    <input type="radio" name="volume" value="under_1000" data-deflection="64%" data-hours="65 hrs" data-sla="< 55s" data-tier="400–1,000 / MO">
-                                    <span><strong>400 – 1,000</strong><small>Growth Desk · $2,800/mo</small></span>
+                                    <input type="radio" name="volume" value="under_300" data-deflection="68%" data-hours="35 hrs" data-sla="< 55s" data-tier="UP TO 300 / MO">
+                                    <span><strong>Up to 300</strong><small>Starter Desk &middot; $690/mo</small></span>
                                 </label>
                                 <label class="choice-chip">
-                                    <input type="radio" name="volume" value="1000_3000" checked data-deflection="68%" data-hours="145 hrs" data-sla="< 48s" data-tier="1,000–3,000 / MO">
-                                    <span><strong>1,000 – 3,000</strong><small>Growth / Scale fit</small></span>
+                                    <input type="radio" name="volume" value="300_1200" checked data-deflection="71%" data-hours="95 hrs" data-sla="< 48s" data-tier="300–1,200 / MO">
+                                    <span><strong>300 – 1,200</strong><small>Growth Desk &middot; $1,490/mo</small></span>
                                 </label>
                                 <label class="choice-chip">
-                                    <input type="radio" name="volume" value="3000_10000" data-deflection="71%" data-hours="340 hrs" data-sla="< 45s" data-tier="3,000–10,000 / MO">
-                                    <span><strong>3,000 – 10,000</strong><small>Scale Desk · $4,900/mo</small></span>
+                                    <input type="radio" name="volume" value="1200_4000" data-deflection="73%" data-hours="240 hrs" data-sla="< 45s" data-tier="1,200–4,000 / MO">
+                                    <span><strong>1,200 – 4,000</strong><small>Scale Desk &middot; $2,900/mo</small></span>
                                 </label>
                                 <label class="choice-chip">
-                                    <input type="radio" name="volume" value="10000_plus" data-deflection="74%" data-hours="680+ hrs" data-sla="< 40s" data-tier="10,000+ / MO">
-                                    <span><strong>10,000+</strong><small>Multi-Brand Pod · $8,500+/mo</small></span>
+                                    <input type="radio" name="volume" value="4000_plus" data-deflection="75%" data-hours="520+ hrs" data-sla="< 40s" data-tier="4,000+ / MO">
+                                    <span><strong>4,000+</strong><small>Enterprise Pod &middot; $5,500+/mo</small></span>
                                 </label>
                             </div>
                         </div>
 
-                        <div class="form-step" data-step="2" data-step-label="ACTIVE CHANNELS">
-                            <h3 class="form-step__q">Which channels do you want managed and automated?</h3>
-                            <p class="form-step__hint">Select every channel open today or channels you want switched on.</p>
+                        <div class="form-step" data-step="2" data-step-label="AUTOMATED WORKFLOWS">
+                            <h3 class="form-step__q">Which Email and SMS workflows do you want us to automate?</h3>
+                            <p class="form-step__hint">Select everything you want handled by the desk.</p>
                             <div class="choice-grid">
                                 <label class="choice-chip">
                                     <input type="checkbox" name="channels[]" value="email" checked>
-                                    <span><strong>Email Support</strong><small>Gorgias, Zendesk, Front, IMAP</small></span>
+                                    <span><strong>Automated Email Support</strong><small>Gorgias, Zendesk, HelpScout, IMAP</small></span>
                                 </label>
                                 <label class="choice-chip">
                                     <input type="checkbox" name="channels[]" value="sms" checked>
-                                    <span><strong>Two-Way SMS &amp; MMS</strong><small>Twilio, OpenPhone, Postscript</small></span>
+                                    <span><strong>Two-Way SMS Support</strong><small>Twilio, OpenPhone, Postscript, Klaviyo</small></span>
                                 </label>
                                 <label class="choice-chip">
-                                    <input type="checkbox" name="channels[]" value="chat">
-                                    <span><strong>Live Web Chat</strong><small>Checkout &amp; patient portal rescue</small></span>
+                                    <input type="checkbox" name="channels[]" value="tracking" checked>
+                                    <span><strong>Order Lookups &amp; Track-and-Trace</strong><small>Instant live carrier tracking links</small></span>
                                 </label>
                                 <label class="choice-chip">
-                                    <input type="checkbox" name="channels[]" value="whatsapp">
-                                    <span><strong>WhatsApp / Telegram</strong><small>Direct VIP &amp; wholesale concierge</small></span>
+                                    <input type="checkbox" name="channels[]" value="coa" checked>
+                                    <span><strong>Automated COA &amp; Q&amp;A</strong><small>Instant lot PDFs &amp; compliant answers</small></span>
                                 </label>
                             </div>
                         </div>
 
-                        <div class="form-step" data-step="3" data-step-label="COMMERCE & CLINIC STACK">
-                            <h3 class="form-step__q">What storefront or clinic platform are you running?</h3>
-                            <p class="form-step__hint">Helps us map exact webhook, fulfillment, and compliance requirements.</p>
+                        <div class="form-step" data-step="3" data-step-label="WEBSITE & STORE STACK">
+                            <h3 class="form-step__q">What website or storefront platform are you running?</h3>
+                            <p class="form-step__hint">Helps us map exact order lookup and track-and-trace integrations.</p>
                             <div class="choice-grid">
                                 <label class="choice-chip">
                                     <input type="radio" name="platform" value="woocommerce" checked>
-                                    <span><strong>WooCommerce</strong><small>High-risk MID / Zelle / Crypto</small></span>
+                                    <span><strong>WooCommerce</strong><small>Order API &amp; carrier tracking hooks</small></span>
                                 </label>
                                 <label class="choice-chip">
                                     <input type="radio" name="platform" value="shopify">
-                                    <span><strong>Shopify / Headless</strong><small>3rd-party gateway + ShipStation</small></span>
+                                    <span><strong>Shopify / Headless</strong><small>Storefront webhooks &amp; tracking sync</small></span>
                                 </label>
                                 <label class="choice-chip">
-                                    <input type="radio" name="platform" value="custom">
-                                    <span><strong>Telehealth / EHR Portal</strong><small>Compounding pharmacy &amp; refills</small></span>
+                                    <input type="radio" name="platform" value="custom_site">
+                                    <span><strong>Custom-Built Website</strong><small>Custom PHP, React, or REST API hooks</small></span>
                                 </label>
                                 <label class="choice-chip">
-                                    <input type="radio" name="platform" value="multi">
-                                    <span><strong>Multi-Storefront</strong><small>2+ brands sharing one 3PL</small></span>
+                                    <input type="radio" name="platform" value="clinic_portal">
+                                    <span><strong>Telehealth / Clinic Portal</strong><small>Refill tracking &amp; RN routing</small></span>
                                 </label>
                             </div>
                         </div>
 
                         <div class="form-step" data-step="4" data-step-label="PRIMARY BOTTLENECK">
-                            <h3 class="form-step__q">What is hurting your support queue most right now?</h3>
-                            <p class="form-step__hint">Pick the first problem you want eliminated during Week 1.</p>
+                            <h3 class="form-step__q">What takes up the most time in your inbox right now?</h3>
+                            <p class="form-step__hint">Pick the first workflow you want automated in Week 1.</p>
                             <div class="choice-grid">
                                 <label class="choice-chip">
-                                    <input type="radio" name="bottleneck" value="disputes" checked>
-                                    <span><strong>Chargebacks &amp; Descriptors</strong><small>Slow replies triggering bank disputes</small></span>
+                                    <input type="radio" name="bottleneck" value="wismo_tracking" checked>
+                                    <span><strong>WISMO &amp; Track-and-Trace</strong><small>Constant order status &amp; tracking emails</small></span>
+                                </label>
+                                <label class="choice-chip">
+                                    <input type="radio" name="bottleneck" value="coa_flood">
+                                    <span><strong>COA &amp; Lab PDF Requests</strong><small>Manually sending purity certificates</small></span>
                                 </label>
                                 <label class="choice-chip">
                                     <input type="radio" name="bottleneck" value="compliance">
-                                    <span><strong>RUO / Clinical Compliance</strong><small>Need airtight non-medical guardrails</small></span>
+                                    <span><strong>RUO / Compliance Questions</strong><small>Need strict non-medical reply guardrails</small></span>
                                 </label>
                                 <label class="choice-chip">
-                                    <input type="radio" name="bottleneck" value="payments">
-                                    <span><strong>Zelle / eCheck / Crypto Lag</strong><small>Manual payment matching backlog</small></span>
-                                </label>
-                                <label class="choice-chip">
-                                    <input type="radio" name="bottleneck" value="wismo_coa">
-                                    <span><strong>WISMO, Refills &amp; COA Flood</strong><small>Repetitive tracking &amp; lab PDF requests</small></span>
+                                    <input type="radio" name="bottleneck" value="disputes">
+                                    <span><strong>Slow Replies &amp; Disputes</strong><small>Delayed answers turning into chargebacks</small></span>
                                 </label>
                             </div>
                         </div>
 
                         <div class="form-step" data-step="5" data-step-label="BRAND CONTACT">
                             <h3 class="form-step__q">Where should we send your custom desk blueprint?</h3>
-                            <p class="form-step__hint">One senior ops lead reviews your storefront and replies within 4 business hours.</p>
+                            <p class="form-step__hint">One senior ops lead reviews your site and replies within 4 business hours.</p>
 
                             <div class="field-stack">
                                 <div class="field">
@@ -664,12 +728,12 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
                                     <input type="email" id="intake-email" name="email" placeholder="alex@yourpeptidebrand.com" required autocomplete="email">
                                 </div>
                                 <div class="field">
-                                    <label for="intake-website">Storefront or clinic URL</label>
+                                    <label for="intake-website">Website or clinic URL</label>
                                     <input type="text" id="intake-website" name="website" placeholder="yourpeptidebrand.com" required>
                                 </div>
                                 <div class="field">
-                                    <label for="intake-notes">Current helpdesk or notes (optional)</label>
-                                    <input type="text" id="intake-notes" name="notes" placeholder="e.g. Gorgias + ShipStation + Twilio SMS">
+                                    <label for="intake-notes">Current email/SMS tools or notes (optional)</label>
+                                    <input type="text" id="intake-notes" name="notes" placeholder="e.g. Custom PHP site + Twilio SMS + ShipStation">
                                 </div>
                             </div>
                         </div>
@@ -716,7 +780,7 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
             <div class="ticket-modal__ids">
                 <span class="ticket-card__channel" id="modal-channel">SMS</span>
                 <span class="ticket-card__meta" id="modal-id">#PS-9104</span>
-                <span class="ticket-card__time" id="modal-latency">29s</span>
+                <span class="ticket-card__time" id="modal-latency">16s</span>
             </div>
             <button type="button" class="ticket-modal__close" id="modal-close" aria-label="Close transcript">&times;</button>
         </div>
@@ -729,12 +793,12 @@ $allTickets = array_merge($site['ticket_stream']['row1'], $site['ticket_stream']
         </div>
 
         <div class="ticket-modal__section ticket-modal__section--action">
-            <span class="modal-step-tag">Automation &amp; specialist execution</span>
+            <span class="modal-step-tag">Automated lookup &amp; execution</span>
             <p id="modal-action"></p>
         </div>
 
         <div class="ticket-modal__section ticket-modal__section--reply">
-            <span class="modal-step-tag">Compliant reply dispatched</span>
+            <span class="modal-step-tag">Compliant reply sent</span>
             <p id="modal-reply"></p>
         </div>
 

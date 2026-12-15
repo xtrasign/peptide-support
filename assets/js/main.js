@@ -208,13 +208,23 @@
         const track = document.getElementById('onboarding-pin-track');
         const fill = document.getElementById('onboarding-bar-fill');
         const pctLabel = document.getElementById('onboarding-pct');
+        const nameLabel = document.getElementById('onboarding-phase-name');
         const cards = Array.from(document.querySelectorAll('#onboarding-phases .phase-card'));
         const nodes = Array.from(document.querySelectorAll('.capillary-node'));
         if (!track || !cards.length) return;
 
+        let lastActiveIdx = -1;
+
         function setPhase(activeIdx, continuousPct) {
             if (fill) fill.style.width = `${Math.max(12, Math.min(100, continuousPct))}%`;
             if (pctLabel) pctLabel.textContent = `0${activeIdx + 1} / 0${cards.length}`;
+
+            if (activeIdx !== lastActiveIdx) {
+                lastActiveIdx = activeIdx;
+                if (nameLabel) {
+                    nameLabel.textContent = cards[activeIdx]?.getAttribute('data-phase-title') || '';
+                }
+            }
 
             cards.forEach((card, i) => {
                 card.classList.toggle('is-active', i === activeIdx);
@@ -227,11 +237,19 @@
             });
         }
 
+        function jumpToPhase(idx) {
+            if (window.innerWidth >= 1080) {
+                const trackTop = window.scrollY + track.getBoundingClientRect().top;
+                const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
+                window.scrollTo({ top: trackTop + ((idx + 0.22) / cards.length) * scrollable, behavior: 'smooth' });
+            } else {
+                setPhase(idx, ((idx + 1) / cards.length) * 100);
+            }
+        }
+
         function update() {
             if (window.innerWidth < 1080) {
-                cards.forEach((c) => c.classList.add('is-active'));
-                if (fill) fill.style.width = '100%';
-                if (pctLabel) pctLabel.textContent = '14 DAYS';
+                if (lastActiveIdx < 0) setPhase(0, 100);
                 return;
             }
 
@@ -239,17 +257,23 @@
             const scrollable = Math.max(1, rect.height - window.innerHeight);
             const raw = Math.min(1, Math.max(0, -rect.top / scrollable));
             const idx = Math.min(cards.length - 1, Math.floor(raw * cards.length));
-            setPhase(idx, 14 + raw * 86);
+            setPhase(idx, 12 + raw * 88);
         }
 
         nodes.forEach((btn) => {
             btn.addEventListener('click', () => {
-                const idx = Number(btn.getAttribute('data-phase-jump'));
-                if (window.innerWidth >= 1080) {
-                    const scrollable = Math.max(1, track.offsetHeight - window.innerHeight);
-                    window.scrollTo({ top: track.offsetTop + ((idx + 0.15) / cards.length) * scrollable, behavior: 'smooth' });
-                } else {
-                    cards[idx]?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                jumpToPhase(Number(btn.getAttribute('data-phase-jump')));
+            });
+        });
+
+        cards.forEach((card) => {
+            card.addEventListener('click', () => {
+                jumpToPhase(Number(card.getAttribute('data-phase-index')));
+            });
+            card.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    jumpToPhase(Number(card.getAttribute('data-phase-index')));
                 }
             });
         });
@@ -257,6 +281,70 @@
         window.addEventListener('scroll', update, { passive: true });
         window.addEventListener('resize', update, { passive: true });
         update();
+    }
+
+    function initStackPanel() {
+        const panel = document.getElementById('stack-panel');
+        const beam = document.getElementById('stack-beam');
+        const cols = Array.from(document.querySelectorAll('[data-stack-col]'));
+        if (!panel || !cols.length) return;
+
+        let activeIdx = 0;
+        let userHovering = false;
+        let inView = false;
+        let autoTimer = null;
+
+        function positionBeam(col) {
+            if (!beam || !col || window.innerWidth < 960) return;
+            const panelRect = panel.getBoundingClientRect();
+            const colRect = col.getBoundingClientRect();
+            beam.style.width = `${colRect.width}px`;
+            beam.style.transform = `translate3d(${colRect.left - panelRect.left}px, 0, 0)`;
+        }
+
+        function activateCol(idx) {
+            activeIdx = idx;
+            cols.forEach((col, i) => {
+                col.classList.toggle('is-featured-col', i === idx);
+            });
+            requestAnimationFrame(() => positionBeam(cols[idx]));
+            setTimeout(() => positionBeam(cols[idx]), 260);
+        }
+
+        cols.forEach((col, i) => {
+            col.addEventListener('mouseenter', () => {
+                userHovering = true;
+                activateCol(i);
+            });
+            col.addEventListener('focus', () => {
+                userHovering = true;
+                activateCol(i);
+            });
+            col.addEventListener('click', () => {
+                activateCol(i);
+            });
+        });
+
+        panel.addEventListener('mouseleave', () => {
+            userHovering = false;
+        });
+
+        window.addEventListener('resize', () => positionBeam(cols[activeIdx]), { passive: true });
+
+        if (!reducedMotion) {
+            const obs = new IntersectionObserver((entries) => {
+                inView = entries[0]?.isIntersecting ?? false;
+            }, { threshold: 0.25 });
+            obs.observe(panel);
+
+            autoTimer = setInterval(() => {
+                if (inView && !userHovering && window.innerWidth >= 960) {
+                    activateCol((activeIdx + 1) % cols.length);
+                }
+            }, 3400);
+        }
+
+        activateCol(0);
     }
 
     function initMagneticButtons() {
@@ -413,8 +501,8 @@
             const vol = form.querySelector('input[name="volume"]:checked');
             if (!vol) return;
             if (estTier) estTier.textContent = vol.getAttribute('data-tier') || '';
-            if (estDeflection) estDeflection.textContent = vol.getAttribute('data-deflection') || '68%';
-            if (estHours) estHours.textContent = vol.getAttribute('data-hours') || '145 hrs';
+            if (estDeflection) estDeflection.textContent = vol.getAttribute('data-deflection') || '71%';
+            if (estHours) estHours.textContent = vol.getAttribute('data-hours') || '95 hrs';
             if (estSla) estSla.textContent = vol.getAttribute('data-sla') || '< 48s';
         }
 
@@ -467,7 +555,7 @@
             if (stepNum === 2) {
                 const checked = form.querySelectorAll('input[name="channels[]"]:checked');
                 if (!checked.length) {
-                    showError('Select at least one support channel so we can size your desk.');
+                    showError('Select at least one support workflow so we can size your desk.');
                     return false;
                 }
             }
@@ -484,7 +572,7 @@
                     return false;
                 }
                 if (website.length < 3 || !website.includes('.')) {
-                    showError('Enter your storefront or clinic domain (for example, yourbrand.com).');
+                    showError('Enter your website domain (for example, yourbrand.com).');
                     return false;
                 }
             }
@@ -588,6 +676,7 @@
     initHeaderAndScrollRail();
     initMobileMenu();
     initOnboardingPin();
+    initStackPanel();
     initMagneticButtons();
     initComplianceDiffs();
     initTicketModal();

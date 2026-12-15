@@ -1,3 +1,9 @@
+@property --beam-angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
 .clip-line {
     display: block;
     overflow: hidden;
@@ -46,6 +52,55 @@
     }
 }
 
+/* Rotating Specular Border Beam */
+@keyframes beamRotate {
+    0% {
+        --beam-angle: 0deg;
+    }
+    100% {
+        --beam-angle: 360deg;
+    }
+}
+
+/* Console Optical Sweep */
+@keyframes consoleScan {
+    0% {
+        transform: translateX(-120%);
+    }
+    100% {
+        transform: translateX(340%);
+    }
+}
+
+/* Flowing Conduit Pulse & Node Sonar */
+@keyframes conduitFlow {
+    0% {
+        left: -90px;
+        opacity: 0;
+    }
+    20% {
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        left: 100%;
+        opacity: 0;
+    }
+}
+
+@keyframes nodeSonar {
+    0% {
+        transform: scale(0.75);
+        opacity: 0.9;
+    }
+    100% {
+        transform: scale(2.15);
+        opacity: 0;
+    }
+}
+
 .live-badge__dot {
     animation: livePulse 2.2s ease-in-out infinite;
 }
@@ -53,29 +108,93 @@
 @keyframes livePulse {
     0%, 100% {
         opacity: 1;
-        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.5);
+        box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
     }
     50% {
-        opacity: 0.7;
-        box-shadow: 0 0 0 5px rgba(52, 211, 153, 0);
+        opacity: 0.72;
+        box-shadow: 0 0 0 6px rgba(52, 211, 153, 0);
     }
 }
 
-.wave-fg {
-    stroke-dasharray: 140;
-    stroke-dashoffset: 0;
+/* 5-Column Desk Micro-Instrument Keyframes */
+@keyframes vizEmailBar {
+    0%, 100% {
+        transform: scaleX(0.32);
+        opacity: 0.45;
+    }
+    45%, 65% {
+        transform: scaleX(1);
+        opacity: 1;
+    }
 }
 
-.wave-fg.is-pulsing {
-    animation: waveSweep 0.95s var(--ease-expo);
+@keyframes vizSmsIn {
+    0%, 100% {
+        transform: translateX(-3px);
+        opacity: 0.45;
+    }
+    35%, 55% {
+        transform: translateX(0);
+        opacity: 1;
+    }
 }
 
-@keyframes waveSweep {
+@keyframes vizSmsOut {
+    0%, 25%, 100% {
+        transform: translateX(3px);
+        opacity: 0.4;
+    }
+    60%, 82% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes vizTrackGlide {
     0% {
-        stroke-dashoffset: 140;
+        transform: translateX(0);
+        opacity: 0.85;
+    }
+    70% {
+        transform: translateX(38px);
+        opacity: 1;
+    }
+    88% {
+        transform: translateX(38px);
+        opacity: 0;
     }
     100% {
-        stroke-dashoffset: 0;
+        transform: translateX(0);
+        opacity: 0;
+    }
+}
+
+@keyframes vizCoaScan {
+    0%, 100% {
+        top: 2px;
+    }
+    50% {
+        top: 17px;
+    }
+}
+
+@keyframes vizShieldSweep {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes vizGatePulse {
+    0%, 100% {
+        transform: rotate(45deg) scale(1);
+        border-color: var(--lavender);
+    }
+    50% {
+        transform: rotate(45deg) scale(1.14);
+        border-color: var(--emerald);
     }
 }
 
@@ -150,8 +269,18 @@
     }
 
     .prism-plate,
+    .inbound-card__beam,
+    .phase-card__beam,
+    .capillary-bar__pulse,
+    .capillary-node__ring,
     .live-badge__dot,
-    .wave-fg.is-pulsing,
+    .viz-bar,
+    .viz-bubble,
+    .viz-ripple,
+    .viz-packet,
+    .viz-doc__laser,
+    .viz-gate__beam,
+    .viz-gate__core,
     .marquee-row--left .marquee-track,
     .marquee-row--right .marquee-track {
         animation: none !important;

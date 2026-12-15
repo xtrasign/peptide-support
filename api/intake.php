@@ -23,9 +23,9 @@ if ($honeypot !== '') {
         'reference' => '#PS-0000',
         'message' => 'Received.',
         'projection' => [
-            'deflection' => '68%',
-            'hours' => '145 hrs',
-            'sms_sla' => '< 50s',
+            'deflection' => '71%',
+            'hours' => '95 hrs',
+            'sms_sla' => '< 48s',
             'handover' => '14 days',
         ],
     ]);
@@ -38,19 +38,19 @@ if ($sessionToken === '' || !hash_equals($sessionToken, $submittedToken)) {
 }
 
 $allowedVolumes = [
-    'under_1000' => ['label' => '400–1,000 / mo', 'deflection' => '64%', 'hours' => '65 hrs', 'sms_sla' => '< 55s'],
-    '1000_3000' => ['label' => '1,000–3,000 / mo', 'deflection' => '68%', 'hours' => '145 hrs', 'sms_sla' => '< 48s'],
-    '3000_10000' => ['label' => '3,000–10,000 / mo', 'deflection' => '71%', 'hours' => '340 hrs', 'sms_sla' => '< 45s'],
-    '10000_plus' => ['label' => '10,000+ / mo', 'deflection' => '74%', 'hours' => '680+ hrs', 'sms_sla' => '< 40s'],
+    'under_300' => ['label' => 'Up to 300 / mo', 'deflection' => '68%', 'hours' => '35 hrs', 'sms_sla' => '< 55s'],
+    '300_1200' => ['label' => '300–1,200 / mo', 'deflection' => '71%', 'hours' => '95 hrs', 'sms_sla' => '< 48s'],
+    '1200_4000' => ['label' => '1,200–4,000 / mo', 'deflection' => '73%', 'hours' => '240 hrs', 'sms_sla' => '< 45s'],
+    '4000_plus' => ['label' => '4,000+ / mo', 'deflection' => '75%', 'hours' => '520+ hrs', 'sms_sla' => '< 40s'],
 ];
 
-$allowedChannels = ['email', 'sms', 'chat', 'whatsapp'];
-$allowedPlatforms = ['woocommerce', 'shopify', 'custom', 'multi'];
-$allowedBottlenecks = ['disputes', 'compliance', 'payments', 'wismo_coa'];
+$allowedChannels = ['email', 'sms', 'tracking', 'coa'];
+$allowedPlatforms = ['woocommerce', 'shopify', 'custom_site', 'clinic_portal'];
+$allowedBottlenecks = ['wismo_tracking', 'coa_flood', 'compliance', 'disputes'];
 
-$volume = (string)($_POST['volume'] ?? '1000_3000');
+$volume = (string)($_POST['volume'] ?? '300_1200');
 if (!isset($allowedVolumes[$volume])) {
-    $volume = '1000_3000';
+    $volume = '300_1200';
 }
 
 $rawChannels = $_POST['channels'] ?? [];
@@ -58,7 +58,7 @@ $channels = is_array($rawChannels)
     ? array_values(array_intersect($allowedChannels, array_map('strval', $rawChannels)))
     : [];
 if (empty($channels)) {
-    respond(422, ['ok' => false, 'error' => 'Select at least one support channel.']);
+    respond(422, ['ok' => false, 'error' => 'Select at least one support workflow.']);
 }
 
 $platform = (string)($_POST['platform'] ?? 'woocommerce');
@@ -66,9 +66,9 @@ if (!in_array($platform, $allowedPlatforms, true)) {
     $platform = 'woocommerce';
 }
 
-$bottleneck = (string)($_POST['bottleneck'] ?? 'disputes');
+$bottleneck = (string)($_POST['bottleneck'] ?? 'wismo_tracking');
 if (!in_array($bottleneck, $allowedBottlenecks, true)) {
-    $bottleneck = 'disputes';
+    $bottleneck = 'wismo_tracking';
 }
 
 $name = trim(strip_tags((string)($_POST['name'] ?? '')));
@@ -85,7 +85,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || mb_strlen($email) > 160) {
 }
 
 if ($website === '' || !str_contains($website, '.') || mb_strlen($website) > 180) {
-    respond(422, ['ok' => false, 'error' => 'Enter a valid storefront domain.']);
+    respond(422, ['ok' => false, 'error' => 'Enter a valid website domain.']);
 }
 
 if (mb_strlen($notes) > 400) {
@@ -127,7 +127,7 @@ $firstName = explode(' ', $name)[0] ?: $name;
 respond(200, [
     'ok' => true,
     'reference' => $reference,
-    'message' => "Thanks, {$firstName}. Our operations lead is reviewing {$website} and will email your automation ceiling, exact pricing fit, and 14-day takeover plan to {$email} within 4 business hours.",
+    'message' => "Thanks, {$firstName}. Our operations lead is reviewing {$website} and will email your Email & SMS automation plan, exact pricing fit, and 14-day setup timeline to {$email} within 4 business hours.",
     'projection' => [
         'deflection' => $projection['deflection'],
         'hours' => $projection['hours'],

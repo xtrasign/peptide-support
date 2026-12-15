@@ -14,7 +14,7 @@ $year = date('Y');
                     </span>
                 </a>
                 <p class="footer-lead">
-                    Managed and automated email, SMS, and text support built exclusively for research peptide vendors and telehealth peptide clinics.
+                    Automated email and two-way SMS support built for peptide vendors and clinics &mdash; live order lookups, track-and-trace links, and instant COA delivery.
                 </p>
                 <div class="copy-email-row">
                     <span class="copy-email-row__addr"><?= e($site['brand']['email']) ?></span>
@@ -37,7 +37,7 @@ $year = date('Y');
             <div class="footer-col">
                 <span class="footer-col__title">Service</span>
                 <ul class="footer-links">
-                    <li><a href="/#channels">Channels &amp; Stack</a></li>
+                    <li><a href="/#channels">Email &amp; SMS Stack</a></li>
                     <li><a href="/#pricing">Monthly Pricing</a></li>
                     <li><a href="/#faq">Questions</a></li>
                     <li><a href="/#audit">Book an Audit Call</a></li>
@@ -60,7 +60,7 @@ $year = date('Y');
 
         <div class="footer-bottom">
             <p class="footer-disclaimer">
-                PeptideSupport provides outsourced customer service, order logistics support, and workflow automation for research-use-only peptide suppliers and licensed telehealth clinics. We never provide medical, clinical, reconstitution, or human-dosing advice.
+                PeptideSupport provides automated and specialist-backed email and SMS customer support, order tracking assistance, and COA delivery for research-use-only peptide suppliers and licensed telehealth clinics. We never provide medical, clinical, reconstitution, or human-dosing advice.
             </p>
             <div class="footer-meta-bar">
                 <span class="footer-copy">&copy; <?= e($year) ?> <?= e($site['brand']['domain']) ?>. All rights reserved.</span>
